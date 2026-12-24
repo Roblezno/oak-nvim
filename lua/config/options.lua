@@ -179,21 +179,23 @@ vim.diagnostic.config({
 
 -- NOTE: LSP hover (K) padding is done by transparent-popups, see lua/plugins/ui.lua
 
--- Messages: Neovim 0.12's experimental ui2 replaces the message area and the hit-enter prompt
+-- Messages: Neovim's experimental ui2 replaces the message area and the hit-enter prompt
 -- - Short messages: popup in a corner, at most 30% of the screen tall, gone after 5 seconds
 -- - Long output (errors, :ls, 'verbose', :!cmd, progress): scrollable pager, at most half the
 --   screen. q closes it, g< reopens the message history
 -- - Search, completion, the `:` completion list and confirm prompts stay in the command line
 -- - Output of a command typed in the command line goes there too, whatever its kind: it expands
 --   over the bottom of the screen until the next key, and <CR> moves it into the pager
--- NOTE: 0.12 API (nightly moves the timeout to 'messagesopt'). ui2 checks targets[trigger] before
--- targets[kind], so typed_cmd wins over the message kind. Entered searches always go to the
--- command line. The floating `:` box on top of ui2 is tiny-cmdline, see plugins/ui.lua
--- HELP: :help ui-messages, $VIMRUNTIME/lua/vim/_core/ui2.lua
+-- NOTE: 0.13 API: the popup timeout and the pager key are 'messagesopt' items, and the fallback
+-- target is targets.default. ui2 checks targets[trigger] before targets[kind], so typed_cmd wins
+-- over the message kind. Entered searches always go to the command line. The floating `:` box on
+-- top of ui2 is tiny-cmdline, see plugins/ui.lua
+-- HELP: :help ui2, :help ui-messages, :help 'messagesopt'
+vim.opt.messagesopt:append({ "timeout:5000", "pager:<CR>" })
 require("vim._core.ui2").enable({
 	msg = {
-		target = "msg", -- Kinds not listed below
 		targets = {
+			default = "msg", -- Kinds not listed below
 			-- Trigger: a command typed in the command line
 			typed_cmd = "cmd",
 			-- Kinds that stay in the command line
@@ -214,7 +216,7 @@ require("vim._core.ui2").enable({
 			shell_ret = "pager",
 			progress = "pager",
 		},
-		msg = { height = 0.3, timeout = 5000 },
+		msg = { height = 0.3 },
 		pager = { height = 0.5 },
 	},
 })
