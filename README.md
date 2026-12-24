@@ -3,7 +3,7 @@
 A personal Neovim config focused on bioinformatics: pipeline building with Nextflow, Python
 scripting, statistics with R and Quarto Markdown writing (among others).
 
-> **Status:** v0.5.2. The base editor, UI, navigation, Treesitter (baseline languages), base
+> **Status:** v0.5.3. The base editor, UI, navigation, Treesitter (baseline languages), base
 > LSP and cmp with some utilities and custom theme updates with personal plugins.
 > Quarto markdown and Jupyter notebook support, with code sent to a REPL in a tmux pane
 > (vim-slime) or to Jupyter kernels (molten).
@@ -11,7 +11,7 @@ scripting, statistics with R and Quarto Markdown writing (among others).
 
 ## Requirements
 
-- [Neovim](https://neovim.io) **0.12+** (plugins are managed with the built-in `vim.pack`)
+- [Neovim](https://neovim.io) **0.13+** (plugins are managed with the built-in `vim.pack`)
 - `git`
 - A [Nerd Font](https://www.nerdfonts.com), set as your terminal font
 - A terminal with true color support

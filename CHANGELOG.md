@@ -1,4 +1,11 @@
 # Changelog
+## 0.5.3
+### Changed
+- Neovim 0.13+ is now required (was 0.12+).
+### Fixed
+- Startup error on Neovim 0.13: the ui2 message settings in config/options.lua use the 0.13 API.
+The popup timeout and the pager key are now set through 'messagesopt'.
+
 ## 0.5.2
 ### Changed
 - Colorscheme: catppuccin (https://github.com/catppuccin/nvim), macchiato flavour with a solid
