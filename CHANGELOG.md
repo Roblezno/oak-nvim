@@ -1,5 +1,14 @@
 # Changelog
-## Unreleased
+## 0.5.4
+### Implemented
+- papermode (https://github.com/Roblezno/nvim-papermode) in markdown.lua, my own writing mode for
+prose, still being tested. `<leader>ww` turns it on: it wraps lines while you type, spell checks in
+the language of the document and keeps the completion menu closed until `<C-space>`. The rest of its
+keys are under `<leader>w`. The grammar check (`<leader>wg`) needs ltex-ls-plus.
+- oil-git-status.nvim (https://github.com/refractalize/oil-git-status.nvim) in navigation.lua: oil
+shows the git status of each file in the sign column, staged on the left and working tree on the
+right.
+
 ### Changed
 - LSP keymaps drop the `c` from their prefix: `<leader>la` code actions, `<leader>lr` rename,
 `<leader>lR` rename the file with import updates, `<leader>lf` format now and `<leader>ll` LSP
