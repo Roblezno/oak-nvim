@@ -9,6 +9,12 @@ scripting, statistics with R and Quarto Markdown writing (among others).
 > (vim-slime) or to Jupyter kernels (molten).
 > Git integration (gitsigns, mini.diff, codediff, lazygit) and format on save (conform).
 
+> [!WARNING]
+> [papermode](https://github.com/Roblezno/nvim-papermode), my writing mode plugin, is included but
+> still being tested, so it could break. It does nothing until you turn it on with `<leader>ww`. If
+> you'd rather not have it, comment out its line in `lua/plugins/init.lua` and restart Neovim: the
+> rest of the config works without it.
+
 ## Requirements
 
 - [Neovim](https://neovim.io) **0.13+** (plugins are managed with the built-in `vim.pack`)
@@ -35,6 +41,8 @@ scripting, statistics with R and Quarto Markdown writing (among others).
   supported)
 - Optional: the [Quarto CLI](https://quarto.org) for the browser preview of `.qmd` and `.md`
   files
+- Optional: [`ltex-ls-plus`](https://github.com/ltex-plus/ltex-ls-plus) for papermode's grammar
+  check (`:MasonInstall ltex-ls-plus`)
 - Optional, to run code: [tmux](https://github.com/tmux/tmux) and a REPL for each language
   (`R` or radian, IPython or Python 3.13+, `bash`). See [Running code](#running-code-vim-slime)
 - Optional, for Jupyter notebooks and kernels: [miniforge](https://github.com/conda-forge/miniforge)
@@ -117,6 +125,7 @@ cancel. When `nvim-treesitter` is updated, its parsers are updated too (`:TSUpda
 | Markdown   | [img-clip.nvim](https://github.com/HakonHarnes/img-clip.nvim)                             | Paste clipboard images                   |
 | Markdown   | [jupytext.nvim](https://github.com/goerz/jupytext.nvim)                                   | Open .ipynb notebooks as text            |
 | Markdown   | [molten-nvim](https://github.com/benlubas/molten-nvim)                                    | Run cells in Jupyter kernels             |
+| Markdown   | [papermode](https://github.com/Roblezno/nvim-papermode)                                   | Writing mode for prose (in testing)      |
 
 ### Markdown and Quarto
 
@@ -143,6 +152,10 @@ cancel. When `nvim-treesitter` is updated, its parsers are updated too (`:TSUpda
   set -g visual-activity off
   set-option -g focus-events on
   ```
+
+- `<leader>ww` turns on papermode, a writing mode for prose: it wraps lines while you type, spell
+  checks in the language of the document and keeps the completion menu closed until `<C-space>`.
+  With it on, `<leader>w` has the rest of its keys, such as `<leader>wg` to check the grammar.
 
 ### Running code (vim-slime)
 

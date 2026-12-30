@@ -14,7 +14,17 @@
 -- Options set below are merged on top of them and win
 local has_transparent_popups, transparent_popups = pcall(require, "transparent-popups")
 local popup_opts = has_transparent_popups and transparent_popups.blink_opts and transparent_popups.blink_opts() or {}
-require("blink.cmp").setup(vim.tbl_deep_extend("force", popup_opts, {
+
+-- papermode (set up in markdown.lua), when it is available: in prose, its options keep the menu closed
+-- until <C-space>, and its source offers the words of the spelling dictionaries
+local has_papermode, papermode = pcall(require, "papermode")
+local writing_opts = has_papermode and papermode.blink_opts() or {}
+local sources = { "lsp", "path", "snippets", "buffer" }
+if has_papermode then
+	table.insert(sources, "papermode")
+end
+
+require("blink.cmp").setup(vim.tbl_deep_extend("force", popup_opts, writing_opts, {
 	-- <CR> accept, <C-n>/<C-p> or <Up>/<Down> navigate, <C-space> open menu/docs, <C-e> hide
 	keymap = { preset = "enter" },
 	appearance = { kind_icons = require("utils").icons.kinds },
@@ -24,7 +34,7 @@ require("blink.cmp").setup(vim.tbl_deep_extend("force", popup_opts, {
 		menu = { draw = { treesitter = { "lsp" } } }, -- Colorize language server items with treesitter
 		ghost_text = { enabled = false },
 	},
-	sources = { default = { "lsp", "path", "snippets", "buffer" } },
+	sources = { default = sources },
 	-- Rust matcher (prebuilt binary), falls back to Lua with a warning if unavailable
 	fuzzy = { implementation = "prefer_rust_with_warning" },
 	-- Command line: menu pops up automatically for ':' commands only (not '/' '?' searches), with

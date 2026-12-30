@@ -1,6 +1,6 @@
 -- #################################################################
 -- Markdown and Quarto related plugins. Configures:
--- otter.nvim, quarto-nvim, jupytext.nvim, molten-nvim
+-- otter.nvim, quarto-nvim, jupytext.nvim, molten-nvim, papermode
 -- #################################################################
 
 -- QUARTO-NVIM + OTTER.NVIM
@@ -67,3 +67,29 @@ vim.g.molten_virt_lines_off_by_1 = true -- put that output below the closing ```
 vim.g.molten_auto_open_output = false -- open the output window on demand (<leader>jo)
 vim.g.molten_wrap_output = true
 vim.g.molten_output_win_max_height = 20
+
+-- PAPERMODE
+-- NOTE: My own plugin: a writing mode for prose, off until :Papermode or <leader>ww. completion.lua
+-- merges its blink.cmp options. pcall: without it (see plugins/init.lua), the rest still loads
+-- These keys are not in plugins/keymaps.lua because papermode sets them itself: all but toggle only
+-- exist in buffers with the mode on
+-- HELP: https://github.com/Roblezno/nvim-papermode, :checkhealth papermode
+local has_papermode, papermode = pcall(require, "papermode")
+if has_papermode then
+	papermode.setup({
+		grammar = true, -- on request, with <leader>wg. Needs ltex-ls-plus (:MasonInstall ltex-ls-plus)
+		keymaps = {
+			toggle = "<leader>ww",
+			format = "<leader>wf",
+			lang = "<leader>wl",
+			grammar = "<leader>wg",
+			fix = "<leader>wx",
+			correct = "<leader>wc",
+			add_personal = "<leader>wa",
+			add_project = "<leader>wp",
+			preview = "<leader>wv",
+			preview_menu = "<leader>wo",
+			preview_stop = "<leader>ws",
+		},
+	})
+end
