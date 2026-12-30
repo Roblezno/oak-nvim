@@ -28,6 +28,7 @@ vim.pack.add({
 	"https://github.com/jpalardy/vim-slime",
 	-- navigation.lua
 	"https://github.com/stevearc/oil.nvim",
+	"https://github.com/refractalize/oil-git-status.nvim",
 	"https://github.com/petertriho/nvim-scrollbar",
 	-- latest release tag, as the README recommends
 	{ src = "https://github.com/nvim-telescope/telescope.nvim", version = vim.version.range("*") },

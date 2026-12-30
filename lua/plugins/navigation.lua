@@ -1,6 +1,6 @@
 -- #################################################################
 -- Navigation related plugins. Configures:
--- Oil, Scrollbar, Telescope, Tmux-navigation
+-- Oil, Oil git status, Scrollbar, Telescope, Tmux-navigation
 -- #################################################################
 
 -- OIL file explorer
@@ -42,6 +42,13 @@ require("oil").setup({
 		["q"] = { "actions.close", mode = "n" },
 	},
 	view_options = { show_hidden = true },
+	win_options = {
+		-- Two sign slots for oil-git-status
+		signcolumn = "yes:2",
+		-- Neovim's own gutter, only in oil: snacks.statuscolumn draws one sign per line, which would
+		-- hide the working tree status behind the staged one
+		statuscolumn = "",
+	},
 	float = { max_width = 200, border = "rounded" },
 	preview_win = {
 		disable_preview = function(filename)
@@ -49,6 +56,13 @@ require("oil").setup({
 		end,
 	},
 })
+
+-- OIL GIT STATUS
+-- NOTE: Two signs per entry, as in `git status --short`: staged on the left, working tree on the
+-- right. M modified, A added, D deleted, R renamed, ?? untracked, !! ignored. Directories show the
+-- status of the files inside. Needs the win_options set in oil's setup above
+-- HELP: https://github.com/refractalize/oil-git-status.nvim
+require("oil-git-status").setup({})
 
 -- SCROLLBAR
 require("scrollbar").setup({})
