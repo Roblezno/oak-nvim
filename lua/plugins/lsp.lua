@@ -101,7 +101,7 @@ end
 -- The first one available runs
 local web_formatters = { "oxfmt", "prettierd", "prettier", stop_after_first = true }
 
--- Not formatted on save, so language servers don't rewrite these. <leader>lcf still formats them
+-- Not formatted on save, so language servers don't rewrite these. <leader>lf still formats them
 local no_format_on_save = { r = true, rmd = true, nextflow = true }
 
 require("conform").setup({

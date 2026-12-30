@@ -1,4 +1,10 @@
 # Changelog
+## Unreleased
+### Changed
+- LSP keymaps drop the `c` from their prefix: `<leader>la` code actions, `<leader>lr` rename,
+`<leader>lR` rename the file with import updates, `<leader>lf` format now and `<leader>ll` LSP
+info. These replace `<leader>lca`, `lcr`, `lcR`, `lcf` and `lcl`.
+
 ## 0.5.3
 ### Changed
 - Neovim 0.13+ is now required (was 0.12+).
